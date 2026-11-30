@@ -285,8 +285,9 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putStringSet(KEY_NAVIGATION_UPDATE_SHARE_PACKAGES, value).apply() }
 
     /** Mirror phone now-playing (title, artist, duration, art) in the system media session. */
+    // MYVIDASH: on by default; MyviDash's music card reads the phone's track from this session.
     var syncMediaSessionWithAaMetadata: Boolean
-        get() = prefs.getBoolean(KEY_SYNC_MEDIA_SESSION_AA_METADATA, false)
+        get() = prefs.getBoolean(KEY_SYNC_MEDIA_SESSION_AA_METADATA, true)
         set(value) {
             prefs.edit().putBoolean(KEY_SYNC_MEDIA_SESSION_AA_METADATA, value).apply()
         }
