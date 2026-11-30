@@ -30,7 +30,9 @@ import com.andrerinas.openheadunit.main.AppDrawerFragment
 import com.andrerinas.openheadunit.main.FloatingButtonManager
 import java.io.File
 
-class App : Application(), Application.ActivityLifecycleCallbacks {
+// MYVIDASH: open so MyviDash's Application (MyviDashApp) can extend it; everything in Open
+// Headunit reaches its singletons through App.get()/App.provide(), which cast to App.
+open class App : Application(), Application.ActivityLifecycleCallbacks {
 
     private var startedActivityCount = 0
 
