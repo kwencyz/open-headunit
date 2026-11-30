@@ -3,7 +3,8 @@ import java.util.Properties
 import java.io.FileInputStream
 
 plugins {
-    id("com.android.application")
+    // MYVIDASH: built as a library inside MyviDash's app (com.kwencyz.myvidash).
+    id("com.android.library")
     kotlin("android")
 }
 
@@ -93,15 +94,15 @@ android {
         // installs, testers) and existing users just get a normal update. Only the display name
         // changed to Open Headunit. The code package and namespace stay openheadunit, so the
         // applicationId deliberately differs from the namespace, like com.google.talk for Hangouts.
-        applicationId = "com.andrerinas.headunitrevived"
+        // MYVIDASH: applicationId, targetSdk and archivesBaseName belong to the app (MyviDash).
+        // versionCode/versionName live on as BuildConfig fields below, because the update
+        // checker, backups, logs and the Shizuku helper read them.
         minSdk = 16
-        targetSdk = 36
-        versionCode = 125
-        versionName = "4.1.0-beta2"
-        setProperty("archivesBaseName", "${applicationId}_${versionName}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        multiDexEnabled = true
+        multiDexEnabled = true // core library desugaring below requires it, even in a library
         vectorDrawables.useSupportLibrary = true
+        buildConfigField("int", "VERSION_CODE", "125")
+        buildConfigField("String", "VERSION_NAME", "\"4.1.0-beta2\"")
 
         // Store available locales in BuildConfig for runtime access
         // This is scanned at build time from values-XX directories
@@ -134,6 +135,7 @@ android {
         }
     }
 
+    /* MYVIDASH: signing is the app's job; kept here commented out for upstream merges.
     signingConfigs {
         getByName("debug") {
             // storeFile = file("../keystore.jkc")
@@ -177,20 +179,13 @@ android {
             }
         }
     }
+    */
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android.txt"),
-                "proguard-project.txt"
-            )
-
-            val relConfig = signingConfigs.getByName("release")
-            if (relConfig.storeFile != null && relConfig.storeFile!!.exists()) {
-                signingConfig = relConfig
-            }
+            // MYVIDASH: a library isn't shrunk on its own; its keep rules go to the app instead.
+            isMinifyEnabled = false
+            consumerProguardFiles("proguard-project.txt")
         }
 
         getByName("debug") {
@@ -252,19 +247,7 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    applicationVariants.all {
-        val variant = this
-        variant.outputs
-            .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
-            .forEach { output ->
-                var outputFileName = "${variant.applicationId}_${variant.versionName}_debug.apk"
-                if(variant.buildType.name == "release") {
-                    outputFileName = "${variant.applicationId}_${variant.versionName}.apk"
-                    output.outputFileName = outputFileName
-                }
-                output.outputFileName = outputFileName
-            }
-    }
+    // MYVIDASH: removed the APK renaming (applicationVariants); a library has no APK.
 }
 
 dependencies {

@@ -51,7 +51,8 @@ object WifiScanControl {
     }
     private val ownerBinder = Binder()
     private val args by lazy {
-        Shizuku.UserServiceArgs(ComponentName(BuildConfig.APPLICATION_ID, WifiScanUserService::class.java.name))
+        // MYVIDASH: the installed package, not BuildConfig.APPLICATION_ID (libraries have none).
+        Shizuku.UserServiceArgs(ComponentName(context.packageName, WifiScanUserService::class.java.name))
             // AIDL/behavior changes must replace a surviving helper even in preview APKs
             // which share the same application versionCode.
             .daemon(true).processNameSuffix("wifi_scan_control").version(BuildConfig.VERSION_CODE * 100 + 4)

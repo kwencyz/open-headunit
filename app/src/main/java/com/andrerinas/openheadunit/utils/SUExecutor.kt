@@ -7,7 +7,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.Looper
 import android.util.Log
-import com.andrerinas.openheadunit.BuildConfig
+import com.andrerinas.openheadunit.App
 import com.andrerinas.openheadunit.IShizuku
 import com.topjohnwu.superuser.Shell
 import rikka.shizuku.Shizuku
@@ -289,7 +289,8 @@ class SUExecutor {
             private val args by lazy {
                 Shizuku.UserServiceArgs(
                     ComponentName(
-                        BuildConfig.APPLICATION_ID,
+                        // MYVIDASH: the installed package, not BuildConfig.APPLICATION_ID (libraries have none).
+                        requireNotNull(App.instance).packageName,
                         PrivilegedService::class.java.name,
                     ),
                 )
