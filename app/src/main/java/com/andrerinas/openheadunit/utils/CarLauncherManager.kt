@@ -17,6 +17,9 @@ object CarLauncherManager {
     /**
      * Checks if the CarLauncherAlias component is currently enabled in PackageManager.
      */
+    // MYVIDASH: constant, not a removed body, so upstream merges keep their code below.
+    private const val MYVIDASH_EMBEDDED = true
+
     fun isLauncherEnabled(context: Context): Boolean {
         return try {
             val pm = context.packageManager ?: return false
@@ -68,6 +71,8 @@ object CarLauncherManager {
      * older units and for the ones where the role is not available.
      */
     fun isDefaultLauncher(context: Context): Boolean {
+        // MYVIDASH: the home role belongs to the host app (same package), never to this engine.
+        if (MYVIDASH_EMBEDDED) return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val roleManager = context.getSystemService(RoleManager::class.java)

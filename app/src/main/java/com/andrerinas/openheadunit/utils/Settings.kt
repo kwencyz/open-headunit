@@ -143,8 +143,10 @@ class Settings(private val context: Context) {
     }
 
     // Car Launcher / Home App mode
+    // MYVIDASH: never on. The host app (MyviDash) is the launcher and its HOME alias is removed,
+    // so a stored true (set when the host holds the home role) must not switch on launcher mode.
     var enableCarLauncher: Boolean
-        get() = prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, false)
+        get() = false
         set(value) { prefs.edit().putBoolean(KEY_ENABLE_CAR_LAUNCHER, value).apply() }
 
     val isCarLauncherActive: Boolean
